@@ -123,11 +123,9 @@ trait FillWithData
             $castedValue = $this->castValueToPropertyType($reflectedProperty, $propertyType, $value, $valueType);
 
             if (!is_null($castedValue)) {
-                $reflectedProperty->setAccessible(true);
                 $reflectedProperty->setValue($this, $castedValue);
             } else {
                 if ($reflectedProperty->getType()?->allowsNull() ?? false) {
-                    $reflectedProperty->setAccessible(true);
                     $reflectedProperty->setValue($this, null);
                 } else {
                     CTLog::getLog()->warning("FillWithData: Property " . $key . " in class " . get_class($this) . " is not nullable and can't be assigned with null.");
